@@ -87,7 +87,7 @@ def run_integration(root,app,package,gdb,digest):
         return item["result_id"],item["result"]
     try:
         hello=c.receive(c.send("initialize",dict(protocolVersion="2025-06-18",capabilities={},
-            clientInfo=dict(name="network-analysis-tests",version="1.0.0"))),timeout=60)
+            clientInfo=dict(name="network-analysis-tests",version="1.0.1"))),timeout=60)
         assert hello["result"]["protocolVersion"]=="2025-06-18",hello
         c.send("notifications/initialized",notify=True)
         names=[t["name"] for t in c.receive(c.send("tools/list"),timeout=60)["result"]["tools"]]

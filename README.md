@@ -1,6 +1,6 @@
-# GeoPreviewer 网络分析 1.0.0
+# GeoPreviewer 网络分析 1.0.1
 
-Windows x64 独立插件，适用于支持地图拾点的 GeoPreviewer 5 开发版。桌面和 MCP 使用同一套 18 个工具，独立于空间分析插件。计算使用本地数据，不调用在线路径规划服务。
+Windows x64 独立插件，适用于支持 Python Worker、工具箱和扩展面板的 GeoPreviewer 5。桌面和 MCP 使用同一套 18 个工具，独立于空间分析插件。计算使用本地数据，不调用在线路径规划服务。
 
 ![单行道路绕行示例](docs/network-result.png)
 
@@ -10,12 +10,18 @@ Windows x64 独立插件，适用于支持地图拾点的 GeoPreviewer 5 开发�
 
 ## 安装
 
-先安装配套 GeoPreviewer 5。通过插件管理安装 NetworkAnalysis-1.0.0.gpplugin，核对插件 ID geo.network 和来源，启用并信任 Python 与 Worker。插件具有当前用户的系统权限。使用 MCP 时还需单独授权并重连客户端。重启桌面应用后，在地图视图的右侧打开「网络分析」。
+同一个插件包支持基础界面和增强界面。已验证的基础版本为 GeoPreviewer 5 dev.20261213000539。
+
+- 基础界面使用通用插件图标。通过图层或选择集指定起点、终点和途经点。「道路中断影响」保留必填中断点。早期宿主会自动预选图层，运行前请核对每一项输入。
+- 支持界面能力协商的宿主按能力显示网络图标、地图拾点及高级参数中的可选障碍点。在未实现协商的宿主中，即使已经内置专用图标或拾点功能，也使用基础界面。
+- MCP 的 18 个工具、内联坐标、可选障碍点和结果句柄在两种界面下保持一致。插件升级后需重新核对摘要与执行授权。
+
+通过插件管理安装 NetworkAnalysis-1.0.1.gpplugin，核对插件 ID geo.network 和来源，启用并信任 Python 与 Worker。插件具有当前用户的系统权限。使用 MCP 时还需单独授权并重连客户端。重启桌面应用后，在地图视图的右侧打开「网络分析」。
 
 也可在安装目录的 app 目录执行 PowerShell 命令。内容摘要 digest 由 validate 提供，和文件下载校验码不同。
 
 ```powershell
-$pkg = 'D:\Plugins\NetworkAnalysis-1.0.0.gpplugin'
+$pkg = 'D:\Plugins\NetworkAnalysis-1.0.1.gpplugin'
 .\GeoPreviewer.Mcp.exe --plugin validate $pkg
 .\GeoPreviewer.Mcp.exe --plugin install $pkg
 $digest = Read-Host '已核对的插件内容摘要'
@@ -28,14 +34,14 @@ $digest = Read-Host '已核对的插件内容摘要'
 ## 用示例街区验证
 
 1. 打开 demo 中的街区路网、出发地、目的地三个 GeoJSON 文件，显示道路和两个点图层。
-2. 进入「路径分析」→「最短路径」，依次指定道路、起点和终点。也可点输入框旁的地图针，点击地图取点，按 Enter 完成。连续取点可撤销，Esc 取消本次拾取。
+2. 进入「路径分析」→「最短路径」，依次指定道路、起点和终点。在支持拾点的界面中，也可点输入框旁的地图针，点击地图取点，按 Enter 完成。连续取点可撤销，Esc 取消本次拾取。
 3. 展开高级参数，速度字段选 speed，方向字段选 direction。保留默认的 100 米吸附上限，勾选添加到地图并运行。
 4. 查看结果属性 meters、minutes。去程中间两段只允许向西，向东行驶需绕行，全程约 1036.09 米。交换起终点后约 769.62 米。
 5. 使用「道路中断影响」时可加载障碍点图层。查看 before_m、delta_m、status。使用「两步移动搜索法」时加载需求和设施图层，分别选择 population 与 supply。
 
 ## 路网规则
 
-- 道路输入为线或多部件线。位置输入为单点。支持本地 GDB、GeoPackage、Shapefile、GeoJSON 和 FlatGeobuf 文件。桌面由宿主转存 MDB 与选中要素。支持地图拾点和点图层，字段分析应选择具备相应属性的图层。
+- 道路输入为线或多部件线。位置输入为单点。支持本地 GDB、GeoPackage、Shapefile、GeoJSON 和 FlatGeobuf 文件。桌面由宿主转存 MDB 与选中要素。字段分析应选择具备相应属性的点图层。
 - 默认按共享顶点建图。勾选同层交点打断时加入平面相交点。层级字段值不同的道路不会相连，即使平面坐标相同。没有自动识别立交、桥梁或匝道，也不自动修复断头路。建图前检查层级及端点。
 - 方向字段沿线数字化顺序定义。0、B 为双向，1、F、FT 为顺向，-1、T、TF 为逆向。未选方向字段时全部双向。速度为千米/小时，空值和零值使用默认速度，负值报错。默认速度 40。时间由长度和速度推算，不含转弯限制、信号灯和实时路况。
 - 起终点按最近边投影，允许落在路段内部。多边同距时取输入顺序靠前的边。超出吸附上限时停止计算。成本不计原始位置到道路的接驳距离。障碍点关闭最近的一整段边及其双向通行，在交叉口请把点置于需要关闭的路段内部。
@@ -83,9 +89,10 @@ $digest = Read-Host '已核对的插件内容摘要'
 
 ```powershell
 python -m pip install -r requirements.txt
+python test_compat.py
 python test_graph.py
 python test_analysis.py
-python build.py --host 'D:\GeoPreviewer\app\GeoPreviewer.Mcp.exe' --output '.\NetworkAnalysis-1.0.0.gpplugin'
+python build.py --host 'D:\GeoPreviewer\app\GeoPreviewer.Mcp.exe' --output '.\NetworkAnalysis-1.0.1.gpplugin'
 ```
 
-manifest.py 同步生成工具目录、参数表单与 MCP 清单。新增工具需要同步注册算法。独立扩展插件可声明依赖 geo.network，在面板中设置 extendsToolbox 为 geo.network::network。test_mcp.py 依次接收发布版 app 目录、插件、包含中心城区道路中心线的基准 GDB 和核对过的插件内容摘要，运行隔离安装测试。真实项目数据不随源码提供。
+manifest.py 同步生成完整计算目录 catalog.json、基础表单 panel.json、界面增强描述 toolbox.ui.json 与插件清单 plugin.json。基础表单只保留必填图层，防止旧宿主自动选取额外图层并误将其作为障碍点。toolbox.ui.json 列入 worker.files，由插件摘要覆盖。修改工具参数后运行 python manifest.py 和 python test_compat.py，核对旧表单与完整目录。新增工具需要同步注册算法。独立扩展插件可声明依赖 geo.network，在面板中设置 extendsToolbox 为 geo.network::network。test_mcp.py 依次接收发布版 app 目录、插件、包含中心城区道路中心线的基准 GDB 和核对过的插件内容摘要，运行隔离安装测试。真实项目数据不随源码提供。

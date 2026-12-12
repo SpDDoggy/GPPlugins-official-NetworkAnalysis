@@ -95,14 +95,36 @@ for t in tools:
             inputs[key]=arg(dict(number="number",integer="integer",bool="boolean").get(p["type"],"string"),p["label"])
 inputs["point_crs"]=arg("string","所有内联坐标的坐标系，如 EPSG:4522。默认 EPSG:4326")
 assert len(inputs)<=32
-save("panel.json",dict(children=[],toolbox=tools))
+# The 00539 parser rejects new properties. Keep optional presentation hints
+# in an integrity-covered worker resource that legacy hosts can ignore.
+# In particular, the old layer picker auto-selects even optional layers.
+# Sending that unintended selection as barriers would silently close roads.
+basic = []
+pick_keys = []
+barrier_tools = []
+for tool in tools:
+    fields = []
+    for item in tool["parameters"]:
+        if item.get("pick") and item["key"] not in pick_keys:
+            pick_keys.append(item["key"])
+        if item["key"] == "barriers" and not item["required"]:
+            barrier_tools.append(tool["id"])
+            continue
+        fields.append({name:value for name,value in item.items() if name!="pick"})
+    basic.append(dict(tool,parameters=fields))
+
+save("panel.json",dict(children=[],toolbox=basic))
+save("toolbox.ui.json",dict(
+    optional=["map.pick","panel.icons","toolbox.optional-layers"],
+    panels=dict(network=dict(icon="NetworkAnalysis",pick=pick_keys,
+        optionalLayers=[dict(key=obstacles["key"],label=obstacles["label"],tools=barrier_tools)]))))
 save("catalog.json",tools)
-save("plugin.json",dict(id="geo.network",name="网络分析",version="1.0.0",apiVersion="1",author="GeoPreviewer",
+save("plugin.json",dict(id="geo.network",name="网络分析",version="1.0.1",apiVersion="1",author="GeoPreviewer",
     permissions=["layers.read","selection.read","toolbox.results","worker.run","script.run","mcp.tools"],
     worker=dict(entries=dict(python="main.py"),lifetime="session",
-        files=["geopreviewer.py","main.py","catalog.json","vector_io.py","graph.py","analysis.py"]),
+        files=["geopreviewer.py","main.py","catalog.json","toolbox.ui.json","vector_io.py","graph.py","analysis.py"]),
     contributes=dict(panels=[dict(id="network",title="网络分析",position="right",modes=["map"],
-        icon="NetworkAnalysis",view="panel.json",acceptsTools=True)]),
+        icon="Extensions",view="panel.json",acceptsTools=True)]),
     mcpTools=[dict(name="catalog",description="查询路网工具、参数及帮助",inputs=dict(algorithm=arg("string","工具标识"))),
               dict(name="execute",description="运行网络分析。用 catalog 获取参数。道路须为线，位置须为点。",inputs=inputs)]))
 print(len(tools),"tools",len(inputs),"inputs")

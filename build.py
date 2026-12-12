@@ -62,7 +62,7 @@ def main():
                             "--python-version", "3.14", "--platform", "win_amd64", "--implementation", "cp",
                             "--only-binary=:all:", "--no-compile", "--target", str(vendors[0]),
                             "-r", str(ROOT/"requirements.txt")],check=True)
-        staging = root/"geo.spatial"
+        staging = root/"geo.network"
         staging.mkdir()
         stage(staging,vendors)
         def cli(*arguments):

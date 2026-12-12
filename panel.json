@@ -20,23 +20,13 @@
           "key": "origins",
           "label": "起点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "destinations",
           "label": "终点",
           "type": "layer",
-          "required": true,
-          "pick": true
-        },
-        {
-          "key": "barriers",
-          "label": "障碍点",
-          "type": "layer",
-          "required": false,
-          "pick": true,
-          "advanced": true
+          "required": true
         },
         {
           "key": "tolerance",
@@ -115,23 +105,13 @@
           "key": "origins",
           "label": "起点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "destinations",
           "label": "终点",
           "type": "layer",
-          "required": true,
-          "pick": true
-        },
-        {
-          "key": "barriers",
-          "label": "障碍点",
-          "type": "layer",
-          "required": false,
-          "pick": true,
-          "advanced": true
+          "required": true
         },
         {
           "key": "tolerance",
@@ -210,22 +190,19 @@
           "key": "origins",
           "label": "起点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "via",
           "label": "途经点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "destinations",
           "label": "终点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "cost",
@@ -237,14 +214,6 @@
             "距离（米）",
             "时间（分钟）"
           ]
-        },
-        {
-          "key": "barriers",
-          "label": "障碍点",
-          "type": "layer",
-          "required": false,
-          "pick": true,
-          "advanced": true
         },
         {
           "key": "tolerance",
@@ -323,15 +292,13 @@
           "key": "origins",
           "label": "起点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "destinations",
           "label": "终点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "cost",
@@ -343,14 +310,6 @@
             "距离（米）",
             "时间（分钟）"
           ]
-        },
-        {
-          "key": "barriers",
-          "label": "障碍点",
-          "type": "layer",
-          "required": false,
-          "pick": true,
-          "advanced": true
         },
         {
           "key": "tolerance",
@@ -429,15 +388,13 @@
           "key": "origins",
           "label": "起点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "destinations",
           "label": "设施点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "cost",
@@ -456,14 +413,6 @@
           "type": "integer",
           "required": true,
           "value": "1"
-        },
-        {
-          "key": "barriers",
-          "label": "障碍点",
-          "type": "layer",
-          "required": false,
-          "pick": true,
-          "advanced": true
         },
         {
           "key": "tolerance",
@@ -542,8 +491,7 @@
           "key": "origins",
           "label": "设施点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "cost",
@@ -562,14 +510,6 @@
           "type": "text",
           "required": true,
           "value": "5,10,15"
-        },
-        {
-          "key": "barriers",
-          "label": "障碍点",
-          "type": "layer",
-          "required": false,
-          "pick": true,
-          "advanced": true
         },
         {
           "key": "tolerance",
@@ -648,8 +588,7 @@
           "key": "origins",
           "label": "设施点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "cost",
@@ -675,14 +614,6 @@
           "type": "number",
           "required": true,
           "value": "50"
-        },
-        {
-          "key": "barriers",
-          "label": "障碍点",
-          "type": "layer",
-          "required": false,
-          "pick": true,
-          "advanced": true
         },
         {
           "key": "tolerance",
@@ -761,15 +692,13 @@
           "key": "origins",
           "label": "起点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "destinations",
           "label": "终点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "cost",
@@ -781,14 +710,6 @@
             "距离（米）",
             "时间（分钟）"
           ]
-        },
-        {
-          "key": "barriers",
-          "label": "障碍点",
-          "type": "layer",
-          "required": false,
-          "pick": true,
-          "advanced": true
         },
         {
           "key": "tolerance",
@@ -1095,15 +1016,13 @@
           "key": "origins",
           "label": "需求点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "destinations",
           "label": "设施点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "cost",
@@ -1129,14 +1048,6 @@
           "type": "field",
           "required": false,
           "source": "destinations",
-          "advanced": true
-        },
-        {
-          "key": "barriers",
-          "label": "障碍点",
-          "type": "layer",
-          "required": false,
-          "pick": true,
           "advanced": true
         },
         {
@@ -1216,15 +1127,13 @@
           "key": "origins",
           "label": "需求点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "destinations",
           "label": "设施点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "cost",
@@ -1258,14 +1167,6 @@
           "type": "number",
           "required": true,
           "value": "10"
-        },
-        {
-          "key": "barriers",
-          "label": "障碍点",
-          "type": "layer",
-          "required": false,
-          "pick": true,
-          "advanced": true
         },
         {
           "key": "tolerance",
@@ -1344,15 +1245,13 @@
           "key": "origins",
           "label": "需求点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "destinations",
           "label": "设施点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "cost",
@@ -1387,14 +1286,6 @@
           "required": true,
           "source": "destinations",
           "advanced": false
-        },
-        {
-          "key": "barriers",
-          "label": "障碍点",
-          "type": "layer",
-          "required": false,
-          "pick": true,
-          "advanced": true
         },
         {
           "key": "tolerance",
@@ -1473,22 +1364,19 @@
           "key": "origins",
           "label": "起点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "destinations",
           "label": "终点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "barriers",
           "label": "中断点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "cost",
@@ -1578,15 +1466,13 @@
           "key": "origins",
           "label": "需求点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "destinations",
           "label": "候选点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "cost",
@@ -1612,14 +1498,6 @@
           "type": "field",
           "required": false,
           "source": "origins",
-          "advanced": true
-        },
-        {
-          "key": "barriers",
-          "label": "障碍点",
-          "type": "layer",
-          "required": false,
-          "pick": true,
           "advanced": true
         },
         {
@@ -1699,15 +1577,13 @@
           "key": "origins",
           "label": "起点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "destinations",
           "label": "站点",
           "type": "layer",
-          "required": true,
-          "pick": true
+          "required": true
         },
         {
           "key": "cost",
@@ -1719,14 +1595,6 @@
             "距离（米）",
             "时间（分钟）"
           ]
-        },
-        {
-          "key": "barriers",
-          "label": "障碍点",
-          "type": "layer",
-          "required": false,
-          "pick": true,
-          "advanced": true
         },
         {
           "key": "tolerance",
