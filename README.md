@@ -1,14 +1,27 @@
-# GeoPreviewer 网络分析 1.0.1
+# 网络分析
 
 [项目仓库](https://github.com/SpDDoggy/GPPlugins-official-NetworkAnalysis) · [版本下载](https://github.com/SpDDoggy/GPPlugins-official-NetworkAnalysis/releases) · [更新记录](CHANGELOG.md) · [问题反馈](https://github.com/SpDDoggy/GPPlugins-official-NetworkAnalysis/issues)
 
+规划最短路径、划分服务区，优化设施选址。
+
+## 主要功能
+
+- 路径规划：按距离或通行时间计算路线，支持单行道路和障碍点。
+- 服务区分析：查看指定时间或距离内可到达的范围。
+- 设施选址：结合需求点与候选设施，比较服务覆盖。
+- 配送与绕行：安排途经点，分析道路中断对出行的影响。
+
+## 运行环境
+
 Windows x64 独立插件，适用于支持 Python Worker、工具箱和扩展面板的 GeoPreviewer 5。桌面和 MCP 使用同一套 18 个工具，独立于空间分析插件。计算使用本地数据，不调用在线路径规划服务。
+
+## 路径示例
 
 ![单行道路绕行示例](docs/network-result.png)
 
 [工具列表](docs/network-list.png) · [参数界面](docs/network-form.png) · [示例数据](demo/) · [MCP 调用](#mcp)
 
-图中蓝线为最短路径，使用示例配色加粗显示。中间两段道路仅允许向西通行，去程需绕行，返程可以直达。
+示例街区中有两段道路仅允许向西通行。沿街向东出发时，最短路径需要绕行。返程顺着单行方向，可以直接通过。
 
 ## 安装
 
