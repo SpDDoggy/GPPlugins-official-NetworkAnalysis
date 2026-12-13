@@ -1,5 +1,7 @@
 # GeoPreviewer 网络分析 1.0.1
 
+[项目仓库](https://github.com/SpDDoggy/GPPlugins-official-NetworkAnalysis) · [版本下载](https://github.com/SpDDoggy/GPPlugins-official-NetworkAnalysis/releases) · [更新记录](CHANGELOG.md) · [问题反馈](https://github.com/SpDDoggy/GPPlugins-official-NetworkAnalysis/issues)
+
 Windows x64 独立插件，适用于支持 Python Worker、工具箱和扩展面板的 GeoPreviewer 5。桌面和 MCP 使用同一套 18 个工具，独立于空间分析插件。计算使用本地数据，不调用在线路径规划服务。
 
 ![单行道路绕行示例](docs/network-result.png)
@@ -96,3 +98,15 @@ python build.py --host 'D:\GeoPreviewer\app\GeoPreviewer.Mcp.exe' --output '.\Ne
 ```
 
 manifest.py 同步生成完整计算目录 catalog.json、基础表单 panel.json、界面增强描述 toolbox.ui.json 与插件清单 plugin.json。基础表单只保留必填图层，防止旧宿主自动选取额外图层并误将其作为障碍点。toolbox.ui.json 列入 worker.files，由插件摘要覆盖。修改工具参数后运行 python manifest.py 和 python test_compat.py，核对旧表单与完整目录。新增工具需要同步注册算法。独立扩展插件可声明依赖 geo.network，在面板中设置 extendsToolbox 为 geo.network::network。test_mcp.py 依次接收发布版 app 目录、插件、包含中心城区道路中心线的基准 GDB 和核对过的插件内容摘要，运行隔离安装测试。真实项目数据不随源码提供。
+
+## 发布到扩展超市
+
+[marketplace.json](marketplace.json) 提供分类、标签、[图标](assets/NOTICE.md)和截图。扩展超市从 README 读取详情，插件 ID 和版本来自 `plugin.json`。
+
+每个版本使用独立的输出目录。生成或取得已验证的插件包后，在仓库根目录执行以下命令。
+
+```powershell
+python -B -X utf8 release.py --host 'D:\GeoPreviewer\app\GeoPreviewer.Mcp.exe' --package '.\dist\1.0.1\NetworkAnalysis-1.0.1.gpplugin'
+```
+
+命令校验插件和基础面板，在插件包旁生成 `release.json` 和 `SHA256SUMS`，保留原包及内容摘要。发布时将三个文件一同附加到 `v1.0.1` 的 Release。旧版 GeoPreviewer 仍可单独安装 `.gpplugin`。
